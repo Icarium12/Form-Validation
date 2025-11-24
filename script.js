@@ -1,7 +1,7 @@
 const form = document.querySelector("form");
 
 const email = document.querySelector("#email");
-email.addEventListener("input", () => {
+email.addEventListener("change", () => {
     if (email.validity.typeMismatch) {
         email.setCustomValidity("I am expecting an email address");
         email.reportValidity();
@@ -29,7 +29,7 @@ const constraints = {
     ]
 }
 
-postalCode.addEventListener("input", () => {
+postalCode.addEventListener("change", () => {
     const countryVal = country.value;
     const constraint = new RegExp(constraints[countryVal][0], "");
     if(constraint.test(postalCode.value)) {
@@ -42,7 +42,7 @@ postalCode.addEventListener("input", () => {
 });
 
 const password = document.querySelector('#password');
-password.addEventListener("input", () => {
+password.addEventListener("change", () => {
     if(password.value.length >= 8) {
         password.setCustomValidity("");
     }
@@ -53,7 +53,7 @@ password.addEventListener("input", () => {
 })
 
 const confirmedPass = document.querySelector("#confirm");
-confirmedPass.addEventListener("input", () => {
+confirmedPass.addEventListener("change", () => {
     if(confirmedPass.value === password.value) {
         confirmedPass.setCustomValidity("");
     }
