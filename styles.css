@@ -1,0 +1,19 @@
+form {
+    display: flex;
+    flex-direction: column;
+    width: 35rem;
+}
+
+input {
+    border: none;
+    background-color: rgb(228, 224, 224);
+}
+
+input:focus {
+    border: 1px solid blue;
+    outline: none;
+}
+
+input:invalid:focus {
+    border-color: red;
+}
